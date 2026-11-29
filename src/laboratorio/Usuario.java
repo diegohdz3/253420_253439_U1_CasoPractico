@@ -1,11 +1,8 @@
 package laboratorio;
 
-/**
- * Representa a un usuario del laboratorio de cómputo (Estudiante o Docente).
- */
 public class Usuario {
     private String nombreCompleto;
-    private String tipo; // "Estudiante" o "Docente"
+    private String tipo;
 
     public Usuario(String nombreCompleto, String tipo) {
         this.nombreCompleto = nombreCompleto;

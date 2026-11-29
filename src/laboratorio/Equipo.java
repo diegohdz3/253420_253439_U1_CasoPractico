@@ -1,8 +1,5 @@
 package laboratorio;
 
-/**
- * Representa uno de los 10 equipos informáticos disponibles en el laboratorio de cómputo.
- */
 public class Equipo {
     private int numeroEquipo;
     private String descripcion;

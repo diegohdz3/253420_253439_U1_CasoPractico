@@ -1,15 +1,12 @@
 package laboratorio;
 
-/**
- * Representa un registro en la bitácora del laboratorio para una sesión práctica.
- */
 public class RegistroBitacora {
     private int idRegistro;
     private Equipo equipo;
     private Usuario usuario;
-    private String fecha;      // Formato dd/MM/yyyy
-    private String horaInicio; // Formato HH:mm:ss
-    private String horaFin;    // "En curso" mientras la sesión esté activa
+    private String fecha;      
+    private String horaInicio; 
+    private String horaFin;    
 
     public RegistroBitacora(int idRegistro, Equipo equipo, Usuario usuario, String fecha, String horaInicio) {
         this.idRegistro = idRegistro;

@@ -5,16 +5,12 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
-/**
- * Aplicación principal de consola para el control del uso de equipos
- * en el laboratorio de cómputo (Ejercicio #7).
- */
+
 public class Main {
     private static final Scanner scanner = new Scanner(System.in);
     private static final Laboratorio laboratorio = new Laboratorio();
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm:ss");
-
     public static void main(String[] args) {
         int opcion = 0;
 

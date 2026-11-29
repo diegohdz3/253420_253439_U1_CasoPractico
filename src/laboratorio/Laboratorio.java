@@ -1,14 +1,9 @@
 package laboratorio;
 
-/**
- * Controla los 10 equipos informáticos del laboratorio y la bitácora de sesiones prácticas
- * utilizando arreglos de objetos (Equipo[] y RegistroBitacora[]).
- */
 public class Laboratorio {
     public static final int MAX_EQUIPOS = 10;
     public static final int MAX_REGISTROS = 100;
 
-    // Arreglos de objetos obligatorios
     private Equipo[] equipos;
     private RegistroBitacora[] bitacora;
     private int totalRegistros;
@@ -24,9 +19,6 @@ public class Laboratorio {
         this.totalRegistros = 0;
     }
 
-    /**
-     * Busca un equipo por su número (1 a 10).
-     */
     public Equipo buscarEquipo(int numeroEquipo) {
         if (numeroEquipo < 1 || numeroEquipo > MAX_EQUIPOS) {
             return null;
@@ -34,9 +26,6 @@ public class Laboratorio {
         return equipos[numeroEquipo - 1];
     }
 
-    /**
-     * Registra el inicio de una sesión práctica en la bitácora y marca el equipo como ocupado.
-     */
     public boolean registrarSesion(int numeroEquipo, String nombreUsuario, String tipoUsuario,
                                    String fecha, String horaInicio) {
         if (totalRegistros >= MAX_REGISTROS) {
@@ -58,16 +47,12 @@ public class Laboratorio {
         return true;
     }
 
-    /**
-     * Finaliza la sesión activa de un equipo y lo marca nuevamente como disponible.
-     */
     public boolean finalizarSesion(int numeroEquipo, String horaFin) {
         Equipo equipo = buscarEquipo(numeroEquipo);
         if (equipo == null || equipo.isDisponible()) {
             return false;
         }
 
-        // Busca el registro activo más reciente para este equipo
         for (int i = totalRegistros - 1; i >= 0; i--) {
             if (bitacora[i].getEquipo().getNumeroEquipo() == numeroEquipo && bitacora[i].estaActiva()) {
                 bitacora[i].setHoraFin(horaFin);
@@ -78,10 +63,6 @@ public class Laboratorio {
         return false;
     }
 
-    /**
-     * Consulta el historial detallado de uso de un equipo específico.
-     * Retorna un arreglo de objetos RegistroBitacora con el tamaño exacto de coincidencias.
-     */
     public RegistroBitacora[] consultarHistorialPorEquipo(int numeroEquipo) {
         int contador = contarUsosPorEquipo(numeroEquipo);
         RegistroBitacora[] historial = new RegistroBitacora[contador];
@@ -96,9 +77,6 @@ public class Laboratorio {
         return historial;
     }
 
-    /**
-     * Consulta el historial de uso filtrando por coincidencia parcial del nombre del usuario.
-     */
     public RegistroBitacora[] consultarHistorialPorUsuario(String nombreParcial) {
         String filtro = nombreParcial.trim().toLowerCase();
         int contador = 0;
@@ -120,9 +98,6 @@ public class Laboratorio {
         return historial;
     }
 
-    /**
-     * Retorna un arreglo con todos los registros almacenados actualmente en la bitácora.
-     */
     public RegistroBitacora[] consultarBitacoraCompleta() {
         RegistroBitacora[] resultado = new RegistroBitacora[totalRegistros];
         for (int i = 0; i < totalRegistros; i++) {
