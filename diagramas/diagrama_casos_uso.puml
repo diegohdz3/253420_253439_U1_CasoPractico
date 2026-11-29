@@ -1,0 +1,34 @@
+@startuml DiagramaCasosUso_Laboratorio
+title Diagrama de Casos de Uso - Control de Laboratorio de Cómputo (Ejercicio #7)
+
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Encargado del\nLaboratorio" as Encargado
+
+rectangle "Sistema de Control de Laboratorio de Cómputo" {
+    usecase "CU1: Registrar inicio de sesión\nen bitácora" as CU1
+    usecase "CU1.1: Asignar número de\nequipo disponible (1-10)" as CU1_1
+    usecase "CU1.2: Registrar nombre y tipo\nde usuario (Estudiante/Docente)" as CU1_2
+    usecase "CU1.3: Registrar fecha y hora\nexacta de inicio" as CU1_3
+
+    usecase "CU2: Finalizar sesión y\nliberar equipo" as CU2
+    usecase "CU3: Consultar estado actual\nde los 10 equipos" as CU3
+    usecase "CU4: Consultar historial detallado\nde uso por equipo" as CU4
+    usecase "CU5: Consultar historial de\nuso por usuario" as CU5
+    usecase "CU6: Consultar bitácora\ncompleta" as CU6
+}
+
+Encargado --> CU1
+Encargado --> CU2
+Encargado --> CU3
+Encargado --> CU4
+Encargado --> CU5
+Encargado --> CU6
+
+CU1 ..> CU1_1 : <<include>>
+CU1 ..> CU1_2 : <<include>>
+CU1 ..> CU1_3 : <<include>>
+
+@enduml

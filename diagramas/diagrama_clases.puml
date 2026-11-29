@@ -1,0 +1,93 @@
+@startuml DiagramaClases_Laboratorio
+title Diagrama de Clases - Control de Laboratorio de Cómputo (Ejercicio #7)
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 8
+
+class Usuario {
+    - nombreCompleto : String
+    - tipo : String
+    --
+    + Usuario(nombreCompleto : String, tipo : String)
+    + getNombreCompleto() : String
+    + setNombreCompleto(nombreCompleto : String) : void
+    + getTipo() : String
+    + setTipo(tipo : String) : void
+    + toString() : String
+}
+
+class Equipo {
+    - numeroEquipo : int
+    - descripcion : String
+    - disponible : boolean
+    --
+    + Equipo(numeroEquipo : int, descripcion : String)
+    + getNumeroEquipo() : int
+    + getDescripcion() : String
+    + setDescripcion(descripcion : String) : void
+    + isDisponible() : boolean
+    + setDisponible(disponible : boolean) : void
+    + toString() : String
+}
+
+class RegistroBitacora {
+    - idRegistro : int
+    - equipo : Equipo
+    - usuario : Usuario
+    - fecha : String
+    - horaInicio : String
+    - horaFin : String
+    --
+    + RegistroBitacora(idRegistro : int, equipo : Equipo, usuario : Usuario, fecha : String, horaInicio : String)
+    + getIdRegistro() : int
+    + getEquipo() : Equipo
+    + getUsuario() : Usuario
+    + getFecha() : String
+    + getHoraInicio() : String
+    + getHoraFin() : String
+    + setHoraFin(horaFin : String) : void
+    + estaActiva() : boolean
+    + toString() : String
+}
+
+class Laboratorio {
+    + {static} MAX_EQUIPOS : int = 10
+    + {static} MAX_REGISTROS : int = 100
+    - equipos : Equipo[]
+    - bitacora : RegistroBitacora[]
+    - totalRegistros : int
+    --
+    + Laboratorio()
+    + registrarSesion(numeroEquipo : int, nombreUsuario : String, tipoUsuario : String, fecha : String, horaInicio : String) : boolean
+    + finalizarSesion(numeroEquipo : int, horaFin : String) : boolean
+    + consultarHistorialPorEquipo(numeroEquipo : int) : RegistroBitacora[]
+    + consultarHistorialPorUsuario(nombreParcial : String) : RegistroBitacora[]
+    + consultarBitacoraCompleta() : RegistroBitacora[]
+    + buscarEquipo(numeroEquipo : int) : Equipo
+    + getEquipos() : Equipo[]
+    + getTotalRegistros() : int
+    + contarUsosPorEquipo(numeroEquipo : int) : int
+}
+
+class Main {
+    - {static} scanner : Scanner
+    - {static} laboratorio : Laboratorio
+    --
+    + {static} main(args : String[]) : void
+    - {static} mostrarMenu() : void
+    - {static} mostrarEstadoEquipos() : void
+    - {static} registrarInicioSesion() : void
+    - {static} finalizarSesionEquipo() : void
+    - {static} consultarHistorialEquipo() : void
+    - {static} consultarHistorialUsuario() : void
+    - {static} mostrarBitacoraCompleta() : void
+}
+
+Laboratorio "1" *-- "10" Equipo : administra >
+Laboratorio "1" o-- "0..100" RegistroBitacora : registra >
+RegistroBitacora "0..*" --> "1" Equipo : asigna >
+RegistroBitacora "0..*" --> "1" Usuario : realiza >
+Main ..> Laboratorio : usa >
+
+@enduml
